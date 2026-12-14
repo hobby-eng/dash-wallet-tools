@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/hobby-eng/dash-wallet-tools/blob/main/LICENSE)
 [![Build provenance: GitHub attestations](https://img.shields.io/badge/build%20provenance-GitHub%20attestations-2ea44f)](https://github.com/hobby-eng/dash-wallet-tools/attestations)
 
-**Current canonical source version: 0.1.5** (source metadata date: 2026-10-01). This documentation describes the current code, not necessarily the latest published HTML release. Download published files from [Dash releases](https://github.com/hobby-eng/dash-wallet-tools/releases).
+**Current canonical source version: 0.2.0** (source metadata date: 2026-10-01). This documentation describes the current code, not necessarily the latest published HTML release. Download published files from [Dash releases](https://github.com/hobby-eng/dash-wallet-tools/releases).
 
 Dash Community Edition contains four standalone HTML tools for Dash. Open downloaded files in a current browser; no installation or server is required. Application code lives in [multi-chain-wallet-tools](https://github.com/hobby-eng/multi-chain-wallet-tools), and this repository distributes the Dash releases.
 
@@ -26,7 +26,7 @@ The Deriver's **Recover & Back Up** tab lets you prepare backups offline:
 - **Codex32** stores a checksummed phrase backup or a BIP32 master-seed backup, optionally split into shares. Master-seed mode cannot restore the original words or passphrase. Encoding alone is not encryption.
 - **SeedQR** encodes the phrase as a QR code for offline transfer or printing. It does not encrypt the secret.
 - **MnemoCode 0.1.0** converts the phrase between words, indexes, mapped Unicode and color representations, with Direct and Seedshift compatibility modes. Dates are not stored in MNC1 records, and the output is not encryption. Fingerprints shown with each record and each recovered phrase catch a miscopied code or a wrong date. Forgotten words, date digits and Shamir share elements are searched locally; this edition recognises the wallet by its master fingerprint only.
-- **MHFE** converts a standard English BIP39 phrase into an experimental memory-hard encrypted container: 24 words, or on request as long as a 12- to 21-word phrase. It supports optional PIM, a check of every new container, QR transfer, cancellation, and recovery-verifier reporting. The panel also rehearses a recovery without showing the phrase, draws new wallets, changes the password, opens hidden wallets, makes repair words and repairs a damaged plate, makes passwords, and runs the self-test when you ask. Opened as a file, the page runs MHFE on one thread; the tool's MHFE panel shows the mode and how long an operation takes. Read the [MHFE specification](https://github.com/hobby-eng/mhfe-spec) before use.
+- **MHFE** converts a standard English BIP39 phrase into an experimental memory-hard encrypted container: 24 words, or on request as long as a 12- to 21-word phrase. It supports optional PIM, a check of every new container, QR transfer, cancellation, and recovery-verifier reporting. The panel also rehearses a recovery without showing the phrase, changes the password, opens hidden wallets, makes repair words and repairs a damaged plate, makes passwords, and runs the self-test when you ask. MHFE makes no seed phrases: a new one, with or without MHFE's wallet check, is drawn in Generate & Derive. Opened as a file, the page runs MHFE on one thread; the tool's MHFE panel shows the mode and how long an operation takes. Read the [MHFE specification](https://github.com/hobby-eng/mhfe-spec) before use.
 
 Each backup card or record can have a QR code saved as PNG. Restore tabs read QR image files offline, avoiding manual transcription. Treat each QR image like the secret it contains. SLIP-39 and standalone SSKR preserve phrase entropy; keep its separate BIP39 passphrase safe too.
 
@@ -34,14 +34,14 @@ The original phrase or a BIP85 child phrase can be used directly in the backup t
 
 ## Modular builds
 
-Version 0.1.5 introduced a major modular refactoring. Build from the canonical source with `--profile dash-community`; use `--features` and `--exclude` to select optional modules. The Dash edition contains only Dash support. See [build choices and commands](https://github.com/hobby-eng/multi-chain-wallet-tools/blob/d74e69c9763be7472723958b219efeb5b529870e/docs/BUILD_MODULES.md).
+Version 0.2.0 introduces a major modular refactoring. Build from the canonical source with `--profile dash-community`; use `--features` and `--exclude` to select optional modules. The Dash edition contains only Dash support. See [build choices and commands](https://github.com/hobby-eng/multi-chain-wallet-tools/blob/b8c452e07a095e1a217c348256e6b30aaa9c0ee4/docs/BUILD_MODULES.md).
 
 The available modules below are generated from the actual build configuration:
 
 | Tool | Build modules |
 | --- | --- |
 | Dash Community Edition — Wallet Activity Viewer | Base coin support |
-| Dash Community Edition — Wallet Discovery Scanner | `seed-discovery`, `watch-only-discovery`, `wallet-matcher`, `custom-paths` |
+| Dash Community Edition — Wallet Discovery Scanner | `seed-discovery`, `watch-only-discovery`, `custom-paths` |
 | Dash Community Edition — Wallet Key Derivation Tool | `derive`, `bip85`, `bip38-encrypt`, `message-signing`, `wallet-matcher`, `multisig`, `seedqr`, `mnemocode`, `mnemocode-cards`, `mhfe`, `slip39`, `codex32`, `sskr`, `gordian-envelope` |
 | Dash Community Edition — PSBT & Multisig Inspector | `psbt-decoder`, `script-decoder`, `descriptor-decoder`, `policy-builder`, `multisig-wallet`, `message-verification`, `bip38-decrypt` |
 
@@ -58,7 +58,7 @@ On Windows, run `Get-FileHash <file>` in PowerShell and compare the hash with th
 
 The Key Derivation Tool comes in two forms. `Dash_Community_Key_Derivation_Tool.html` is the page, which you open as a file. `Dash_Community_Key_Derivation_Tool_Desktop-<platform>` is the whole Deriver as well: the same page inside a small program that serves it to this computer only, so that MHFE runs in fast mode. Take the one for your system (`linux-x86_64`, `linux-aarch64`, `windows-x86_64.exe`, `macos-aarch64` or `macos-x86_64`) and, on Linux and macOS, allow it to run with `chmod +x`.
 
-Release bundles include `verification-record.json` and these licence and notice files: `LICENSE`, `ATTRIBUTION.md`, `THIRD_PARTY_NOTICES.md`, `MHFE-THIRD_PARTY_NOTICES.md`, `MHFE-LICENSE-ARGON2`, `MnemoCode-LICENSE-MIT`, `MnemoCode-LICENSE-APACHE`, `MnemoCode-NOTICE`, `MnemoCode-THIRD_PARTY_NOTICES.md`, `MnemoCode-SSKR-LINKED_LICENSES.txt`, `recovery-envelope-wasm-LINKED_LICENSES.txt`, `recovery-codex32-wasm-LINKED_LICENSES.txt`, `dash-shielded-wasm-LINKED_LICENSES.txt`, `key-derivation-launcher-LINKED_LICENSES.txt`, and `Rust-library-NOTICE.html`. `THIRD_PARTY_NOTICES.md` names the MHFE and MnemoCode files among them; `MnemoCode-THIRD_PARTY_NOTICES.md` also covers the font subset, map data and card artwork that MnemoCode's WebAssembly embeds. Each `*-LINKED_LICENSES.txt` file holds the licence texts of the Rust crates of one Rust component, and `Rust-library-NOTICE.html` the notices of the Rust standard library. Verify GitHub build-provenance attestations on the computer that downloaded the file, because it needs the network:
+Release bundles include `verification-record.json` and these licence and notice files: `LICENSE`, `ATTRIBUTION.md`, `THIRD_PARTY_NOTICES.md`, `MHFE-THIRD_PARTY_NOTICES.md`, `MHFE-LICENSE-ARGON2`, `MnemoCode-LICENSE-MIT`, `MnemoCode-LICENSE-APACHE`, `MnemoCode-NOTICE`, `MnemoCode-THIRD_PARTY_NOTICES.md`, `recovery-envelope-wasm-LINKED_LICENSES.txt`, `recovery-codex32-wasm-LINKED_LICENSES.txt`, `dash-shielded-wasm-LINKED_LICENSES.txt`, `zcash-orchard-wasm-LINKED_LICENSES.txt`, `key-derivation-launcher-LINKED_LICENSES.txt`, `Rust-library-NOTICE.html`, `Rust-1.99.1-library-NOTICE.html`, `JavaScript-LICENSES.txt`, `dash-wasm-sdk-LINKED_LICENSES.txt`, and `Rust-1.98.1-library-NOTICE.html`. `THIRD_PARTY_NOTICES.md` names the MHFE and MnemoCode files among them; `MnemoCode-THIRD_PARTY_NOTICES.md` also covers the font subset, map data and card artwork that MnemoCode's WebAssembly embeds. Each `*-LINKED_LICENSES.txt` file holds the licence texts of the Rust crates of one Rust component, and `Rust-library-NOTICE.html` the notices of the Rust standard library. Verify GitHub build-provenance attestations on the computer that downloaded the file, because it needs the network:
 
 ```sh
 gh attestation verify Dash_Community_Key_Derivation_Tool.html -R hobby-eng/dash-wallet-tools
@@ -78,4 +78,4 @@ After a stable release is published in the canonical repository, **Build and pub
 
 **Sync canonical documentation** automatically refreshes these documents every hour from canonical `main`; it can also be run manually. It updates documentation only and does not publish HTML or change existing releases. Edit the templates and notices in the canonical repository, rather than editing generated copies here.
 
-Documentation source: [d74e69c9763be7472723958b219efeb5b529870e](https://github.com/hobby-eng/multi-chain-wallet-tools/blob/d74e69c9763be7472723958b219efeb5b529870e). The machine-readable origin and file hashes are recorded in [documentation-source.json](https://github.com/hobby-eng/dash-wallet-tools/blob/main/documentation-source.json).
+Documentation source: [b8c452e07a095e1a217c348256e6b30aaa9c0ee4](https://github.com/hobby-eng/multi-chain-wallet-tools/blob/b8c452e07a095e1a217c348256e6b30aaa9c0ee4). The machine-readable origin and file hashes are recorded in [documentation-source.json](https://github.com/hobby-eng/dash-wallet-tools/blob/main/documentation-source.json).
