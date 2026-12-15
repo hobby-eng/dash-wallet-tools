@@ -28,6 +28,6 @@ The **executable Key Derivation Tool** carries the same Deriver page inside a sm
 
 These controls isolate trusted secret-processing code from the network-capable realm. They cannot guarantee protection from a compromised browser/OS or deliberately malicious code inside the vault, and cannot guarantee erasure of JavaScript strings or browser memory copies.
 
-Checksums detect altered downloads; they do not prove cryptographic correctness. Clipboard history, screenshots, browser extensions, swap, and crash dumps remain outside the tools' isolation boundaries. See the [canonical security model](https://github.com/hobby-eng/multi-chain-wallet-tools/blob/ea76f4977ff9e7e50edb448a3d69de2aa9a8a6f1/SECURITY_AUDIT.md).
+Checksums detect altered downloads; they do not prove cryptographic correctness. Clipboard history, screenshots, browser extensions, swap, and crash dumps remain outside the tools' isolation boundaries. See the [canonical security model](https://github.com/hobby-eng/multi-chain-wallet-tools/blob/46fee8e178d6a90fb43888df5750097384eaa7bb/SECURITY_AUDIT.md).
 
-This file is generated from canonical documentation source [ea76f4977ff9e7e50edb448a3d69de2aa9a8a6f1](https://github.com/hobby-eng/multi-chain-wallet-tools/blob/ea76f4977ff9e7e50edb448a3d69de2aa9a8a6f1). Update its template in the canonical repository.
+This file is generated from canonical documentation source [46fee8e178d6a90fb43888df5750097384eaa7bb](https://github.com/hobby-eng/multi-chain-wallet-tools/blob/46fee8e178d6a90fb43888df5750097384eaa7bb). Update its template in the canonical repository.
