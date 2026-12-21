@@ -55,7 +55,7 @@ The original phrase or a BIP85 child phrase can be used directly in the backup t
 
 ## Modular builds
 
-Version 0.2.0 introduces a major modular refactoring. Build from the canonical source with `--profile dash-community`; use `--features` and `--exclude` to select optional modules. The Dash edition contains only Dash support. See [build choices and commands](https://github.com/hobby-eng/multi-chain-wallet-tools/blob/a3aafcc2e2398bf65595101912d53e41ba40470b/docs/BUILD_MODULES.md).
+Version 0.2.0 introduces a major modular refactoring. Build from the canonical source with `--profile dash-community`; use `--features` and `--exclude` to select optional modules. The Dash edition contains only Dash support. See [build choices and commands](https://github.com/hobby-eng/multi-chain-wallet-tools/blob/c42c3f41f7d6303c5c238c45aec04dd44b21707d/docs/BUILD_MODULES.md).
 
 The available modules below are generated from the actual build configuration:
 
@@ -99,4 +99,4 @@ After a stable release is published in the canonical repository, **Build and pub
 
 **Sync canonical documentation** automatically refreshes these documents every hour from canonical `main`; it can also be run manually. It updates documentation only and does not publish HTML or change existing releases. Edit the templates and notices in the canonical repository, rather than editing generated copies here.
 
-Documentation source: [a3aafcc2e2398bf65595101912d53e41ba40470b](https://github.com/hobby-eng/multi-chain-wallet-tools/blob/a3aafcc2e2398bf65595101912d53e41ba40470b). The machine-readable origin and file hashes are recorded in [documentation-source.json](https://github.com/hobby-eng/dash-wallet-tools/blob/main/documentation-source.json).
+Documentation source: [c42c3f41f7d6303c5c238c45aec04dd44b21707d](https://github.com/hobby-eng/multi-chain-wallet-tools/blob/c42c3f41f7d6303c5c238c45aec04dd44b21707d). The machine-readable origin and file hashes are recorded in [documentation-source.json](https://github.com/hobby-eng/dash-wallet-tools/blob/main/documentation-source.json).
