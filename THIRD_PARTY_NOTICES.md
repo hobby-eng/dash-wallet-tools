@@ -1,8 +1,14 @@
 # Dependency and third-party license report
 
-Initial provenance review: 2026-09-08, using exact package manifests, `pnpm-lock.yaml`, `Cargo.lock`, and locked Cargo metadata. Direct JavaScript versions were reconciled with the current manifest again on 2026-09-12; this does not renew the upstream source or license review. This is dependency provenance information, not legal advice. The upstream license files remain authoritative.
+Initial provenance review: 2026-09-08, using exact package manifests, `pnpm-lock.yaml`,
+`Cargo.lock`, and locked Cargo metadata. Direct JavaScript versions were reconciled with the
+current manifest again on 2026-09-12; this does not renew the upstream source or license review.
+This is dependency provenance information, not legal advice. The upstream license files remain
+authoritative.
 
-Original project code is licensed under the repository's [MIT License](https://github.com/hobby-eng/multi-chain-wallet-tools/blob/6cde38027c12e60ac26a6f3ebf36093798bbc0b9/LICENSE), copyright (c) 2026 hobby-eng. The tables below describe separately licensed third-party components and do not transfer their authorship or trademarks to this project.
+Original project code is licensed under the repository's [MIT License](https://github.com/hobby-eng/multi-chain-wallet-tools/blob/6935ac11b4904f29849b0c6dd97b68f3f8862fdc/LICENSE), copyright (c)
+2026 hobby-eng. The tables below describe separately licensed third-party components and do not
+transfer their authorship or trademarks to this project.
 
 ## JavaScript production dependencies
 
@@ -73,13 +79,79 @@ The MIT provenance for `@dashevo/evo-sdk` and `@dashevo/wasm-sdk` is based expli
 
 `write-excel-file` depends on `archiver-node` from 4.1.2 on, for the ZIP stream of its Node.js export, and with it come the 36 packages listed after it in the table. The pages import `write-excel-file/universal`, which reaches none of their modules, so no page bundles them; the table and the licence file list them because both cover every package that the production dependencies reach.
 
-MIT, ISC and BSD-3-Clause ask for the copyright and permission notice to travel with every copy, Apache-2.0 for its text and the NOTICE file a package ships, and the Blue Oak Model License 1.0.0 for its text or a link to it. `tooling/javascript-licenses.mjs` writes the licence texts of every package of the table above, as pnpm installs them, to `notices/JavaScript-LICENSES.txt`, released as `JavaScript-LICENSES.txt`: the production dependencies of `package.json` and of the workspace packages, and every package they depend on in turn. Of a package offered under several licences, MIT is taken where it is one of them. Three packages were published without a licence file. For `@dashevo/evo-sdk` and `@dashevo/wasm-sdk`, the file carries the root `LICENSE.md` named above, kept in `tooling/linked-license-texts/dashpay-platform-e3e594c/`. For `@bitcoinerlab/miniscript`, it carries the copyright notice that the package's own files hold and the MIT License of the SPDX License List: `bitcoinerlab/miniscript` holds no licence file at commit `3dcc489f730d77b7b18e778cfac6a99036ee345d`, from which npm records 2.0.1 was published, and its `package.json` and README name MIT. `pnpm check` refuses the file when it is not what the installed packages give, and a package of the table without its text there.
+MIT, ISC and BSD-3-Clause ask for the copyright and permission notice to travel with every copy,
+Apache-2.0 for its text and the NOTICE file a package ships, and the Blue Oak Model License 1.0.0
+for its text or a link to it.
 
-All four Dash Community Edition headers embed the official “Dash D Circle” SVG, © Dash (dash.org), from the [Dash Brand Guidelines](https://www.dash.org/brand-guidelines/), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The pages show it recoloured (`packages/shared-ui/styles/dash-community.css`, with its colour in each theme's `dash-theme-*.css`). Their color and geometric treatment is based on the official [Dash BrandBook](https://www.figma.com/design/cCpB1W2IAmoEGXBbGqGsfD/Dash-BrandBook?node-id=219-108&p=f) and the palette recorded in the primary [Dash documentation](https://docs.dash.org/en/stable/docs/user/marketing.html). Multi-Chain Edition headers do not display the Dash-only mark. Use of the mark and palette identifies the Dash-only Community Edition and does not imply endorsement.
+`tooling/javascript-licenses.mjs` writes the licence texts of every package of the table above, as
+pnpm installs them, to `notices/JavaScript-LICENSES.txt`, released as `JavaScript-LICENSES.txt`:
+the production dependencies of `package.json` and of the workspace packages, and every package they
+depend on in turn.
+
+Of a package offered under several licences, MIT is taken where it is one of them. Three packages
+were published without a licence file. For `@dashevo/evo-sdk` and `@dashevo/wasm-sdk`, the file
+carries the root `LICENSE.md` named above, kept in
+`tooling/linked-license-texts/dashpay-platform-e3e594c/`.
+
+For `@bitcoinerlab/miniscript`, it carries the copyright notice that the package's own files hold
+and the MIT License of the SPDX License List: `bitcoinerlab/miniscript` holds no licence file at
+commit `3dcc489f730d77b7b18e778cfac6a99036ee345d`, from which npm records 2.0.1 was published, and
+its `package.json` and README name MIT.
+
+`pnpm check` refuses the file when it is not what the installed packages give, and a package of the
+table without its text there.
+
+All four Dash Community Edition headers embed the official “Dash D Circle” SVG, © Dash (dash.org),
+from the [Dash Brand Guidelines](https://www.dash.org/brand-guidelines/), licensed
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The pages show it recoloured (`packages/shared-ui/styles/dash-community.css`, with its colour in
+each theme's `dash-theme-*.css`). Their color and geometric treatment is based on the official
+[Dash BrandBook](https://www.figma.com/design/cCpB1W2IAmoEGXBbGqGsfD/Dash-BrandBook?node-id=219-108&p=f)
+and the palette recorded in the primary
+[Dash documentation](https://docs.dash.org/en/stable/docs/user/marketing.html).
+
+Multi-Chain Edition headers do not display the Dash-only mark. Use of the mark and palette
+identifies the Dash-only Community Edition and does not imply endorsement.
 
 ## External runtime services (not bundled dependencies)
 
-The connected Multi-Chain applications use Blockchain.com, BlockCypher, Blockstream.info, and Mempool.space for Bitcoin public-address state or confirmed history; PublicNode for the JSON-RPC state (balance, nonce and chain id) of Ethereum (`ethereum-rpc.publicnode.com`, Sepolia `ethereum-sepolia-rpc.publicnode.com`) and of the other EVM networks: BNB Chain (`bsc-rpc.publicnode.com`), Polygon (`polygon-bor.publicnode.com`), Arbitrum One (`arbitrum-one-rpc.publicnode.com`), OP Mainnet (`optimism-rpc.publicnode.com`), Base (`base-rpc.publicnode.com`), Avalanche C-Chain (`avalanche-c-chain-rpc.publicnode.com`) and Gnosis (`gnosis-rpc.publicnode.com`); HebeBlock's public JSON-RPC endpoint for the state of Ethereum Classic (`etc.etcdesktop.com`); and Blockscout for the confirmed native-asset and internal-transfer history of Ethereum (`eth.blockscout.com`, Sepolia `eth-sepolia.blockscout.com`) and Ethereum Classic (`etc.blockscout.com`, the same Blockscout API v2; on 2026-11-11 it answered without a key and allowed any origin). ethereumclassic.org's list of public Ethereum Classic endpoints, read on 2026-11-11, names HebeBlock for `etc.etcdesktop.com`, and the ETC Desktop site (`etcdesktop.com`) is copyright HebeBlock. Neither page states terms, a privacy policy or a rate limit for the endpoint, and HebeBlock's own site (`hebeblock.com`) could not be read on 2026-11-11, since its TLS certificate does not name that host, so no terms are stated here. What is known: on 2026-11-11 the endpoint answered without a key, allowed any origin (CORS `*`), carried no rate-limit headers and answered a 200-call JSON-RPC batch. It was the one working Ethereum Classic endpoint among those that ethereumclassic.org and the ethereum-lists chain registry list: ETC Cooperative's `etc.rivet.link`, ETC Planets' `rpc.etcplanets.com` and four of ETC-Network.info's six nodes had no DNS record, its two other nodes and TokenPocket's endpoint did not answer within 20 seconds, and Blockscout's own JSON-RPC for Ethereum Classic takes at most 5 calls per batch. The account coins' balances come from one public provider each, mainnet only: Solana from PublicNode's JSON-RPC (`solana-rpc.publicnode.com`; [terms](https://www.publicnode.com/terms), [privacy](https://www.publicnode.com/privacy)); XRP from XRPL Labs' public rippled cluster (`xrplcluster.com`, which states on its page that it is free for non-commercial use under dynamic rate limits and fair use, and links no terms page); Stellar from the Stellar Development Foundation's Horizon (`horizon.stellar.org`; SDF's [terms of service](https://stellar.org/terms-of-service) cover its website and services and do not name Horizon); NEAR from FastNEAR's free RPC (`free.rpc.fastnear.com`; its site links a [privacy policy](https://fastnear.com/privacy) and no terms page); and Tron from TronGrid (`api.trongrid.io`, the TRON network's public API service). No TronGrid terms page could be read on 2026-11-10: its site renders only through script and its documentation refused automated reading, so no terms are stated here. What is known: it answered requests without an API key, its answers carried no rate-limit headers, and the tools send it one request at a time. Cosmos and Injective come from PublicNode's Cosmos SDK REST gateways (`cosmos-rest.publicnode.com`, `injective-rest.publicnode.com`), under the same [terms](https://www.publicnode.com/terms) and [privacy](https://www.publicnode.com/privacy) pages as its JSON-RPC. Hedera comes from Hedera's public mainnet mirror node (`mainnet.mirrornode.hedera.com`). Hedera's [mirror node documentation](https://docs.hedera.com/hedera/core-concepts/mirror-nodes/hedera-mirror-node), read on 2026-11-10, calls the public mainnet mirror node non-production, throttles it to 50 requests a second per IP address and requires no authentication; Hedera Hashgraph's [terms of use](https://hedera.com/terms) cover the Hedera network and sites, and the part of that page that could be read verbatim on 2026-11-10 does not name the mirror node. TON comes from TON Center's API v3 (`toncenter.com`), operated by the Toncenter API team under its [Terms of Use of Toncenter API](https://toncenter.com/toncenter_gtc.pdf) (updated June 1, 2024, read on 2026-11-10). They license reading public blockchain information such as balances and addresses, and forbid excessive requests and getting around the API's request limits. Their §2.1 authorizes use of the services "for your internal business purposes", and their §2.4(i) forbids using the API, its database or its content in a way that would permit their use by anyone other than the licensee's employees or third-party service providers, or enable the API to be used in any location other than the licensee's site, unless Toncenter agreed in writing (read on 2026-11-10). The tools call TON Center from each user's own browser, without a key. TON Center was weighed against TonAPI on 2026-11-11 and kept: its keyless use is documented, while TonAPI's terms (updated 2025-09-12) admit businesses only and require its own API key. TON Center's site links no privacy policy and, on the pages read, states no rate limit for a client without a key; it answered a second request within a second with HTTP 429, so the tools send it one request at a time, 1.1 seconds after the previous answer, and ask a rate-limited request again once. The USDT and USDC balances of the Activity Viewer and the Discovery Scanner come from each network's own provider named above (on Injective its bank module, through the same REST gateway). The Viewer reads their transfer history, where a provider without a key serves it, from Routescan's Etherscan-compatible API (`api.routescan.io`, Ethereum and Avalanche C-Chain; it serves 2 requests a second without a key and asks for the attribution "Powered by Routescan.io APIs", which each history's source shows), Blockscout's API v2 (`explorer.optimism.io` for OP Mainnet, `base.blockscout.com`, `polygon.blockscout.com`, `blockscout.injective.network`; the Base and Polygon instances challenge clients that are not browsers through Cloudflare and answered browsers on 2026-12-13), NearBlocks' API v3 (`api.nearblocks.io`, a community service without warranty that asks for the attribution "Powered by NearBlocks.io APIs" and serves a few requests a minute without a key), and TronGrid, TON Center, the Hedera mirror node, Horizon (which keeps one year of history) and the XRP Ledger cluster for their own networks. Arbitrum One and Solana have no keyless token history and read balances only. Dash queries use DashScan (`pshenmic/dashscan`, API package MIT) for Core L1 state/history, Dash Platform Explorer (`pshenmic/platform-explorer`, API package MIT) for Platform address and Identity history, and Dash Platform DAPI through Evo SDK for proof-verified Platform address, Identity, and encrypted-note state. No external service implementation is copied or bundled into the artifacts; only typed clients and response validators are project code. Service availability, indexing, privacy, and trust limitations are documented in README and SECURITY_AUDIT.
+[Providers and API versions](https://github.com/hobby-eng/multi-chain-wallet-tools/blob/6935ac11b4904f29849b0c6dd97b68f3f8862fdc/docs/dev/PROVIDERS.md) lists every network endpoint. The tools bundle
+clients and response validation. The operators retain ownership of their services. The API
+packages for `pshenmic/dashscan` and `pshenmic/platform-explorer` use the MIT licence.
+
+### Service credits
+
+- **Powered by Routescan.io APIs** for Avalanche token transfers.
+- **Powered by NearBlocks.io APIs** for NEAR token transfers.
+
+### Service terms recorded during integration
+
+These notes describe the review in November 2026. Check the current terms before redistributing
+a build or operating a service. Access without an API key does not imply permission to resell data.
+
+- **PublicNode** publishes [terms](https://www.publicnode.com/terms) and a
+  [privacy policy](https://www.publicnode.com/privacy).
+- **FastNEAR** publishes a [privacy policy](https://fastnear.com/privacy).
+- **XRPL Cluster** described free non-commercial use subject to fair use and dynamic rate limits.
+- The [Stellar terms](https://stellar.org/terms-of-service) and [Hedera terms](https://hedera.com/terms)
+  reviewed did not explicitly name Horizon or the [mirror node](https://docs.hedera.com/hedera/core-concepts/mirror-nodes/hedera-mirror-node).
+- The review did not establish applicable endpoint terms for HebeBlock or TronGrid.
+
+<details>
+<summary>TON Center usage restrictions</summary>
+
+The [TON Center terms](https://toncenter.com/toncenter_gtc.pdf) reviewed on 2026-11-10 were dated
+2024-06-01. They license reading public blockchain information such as balances and addresses, and
+forbid excessive requests and getting around the API's request limits. Their §2.1 authorizes use of
+the services "for your internal business purposes", and their §2.4(i) forbids using the API, its
+database or its content in a way that would permit their use by anyone other than the licensee's
+employees or third-party service providers, or enable the API to be used in any location other than
+the licensee's site, unless Toncenter agreed in writing (read on 2026-11-10).
+
+The tools call TON Center from each user's own browser, without a key.
+
+</details>
 
 ## Rust/WASM direct and official git dependencies
 
@@ -104,9 +176,20 @@ The connected Multi-Chain applications use Blockchain.com, BlockCypher, Blockstr
 | `rand_core` (test only)  | 0.6.4                                                                             | `rust-random/rand_core` / crates.io            | MIT OR Apache-2.0   | Real encrypted-note scanner round-trip fixture                                                                                                                                           |
 | `sha2` (executable)      | 0.11.3                                                                            | `RustCrypto/hashes` / crates.io                | MIT OR Apache-2.0   | SHA-256 check of the page embedded in the executable Key Derivation Tool                                                                                                                 |
 
-The TypeScript SLIP-39 implementation is a project-local port of the current MIT-licensed Trezor `python-shamir-mnemonic` reference implementation and includes its official recovery vectors and 1024-word list. The Codex32 tests use vectors published in BIP93 and the CC0 Rust reference implementation. No Python interpreter or Python package is bundled into a browser artifact or required at runtime.
+The TypeScript SLIP-39 implementation is a project-local port of the current MIT-licensed Trezor
+`python-shamir-mnemonic` reference implementation and includes its official recovery vectors and
+1024-word list. The Codex32 tests use vectors published in BIP93 and the CC0 Rust reference
+implementation. No Python interpreter or Python package is bundled into a browser artifact or
+required at runtime.
 
-Zcash's own `orchard` and `zip32` were added for Zcash Orchard: no TypeScript library implements Pallas and Sinsemilla (`@noble/curves` 2.x has no Pasta curves), and Dash's Orchard fork is kept for Dash alone, so that Dash Community holds no Zcash code. They are built into a WebAssembly module of their own, `packages/zcash-orchard-wasm`, without orchard's default features, so without the proving circuit and its halo2 crates; its lock holds no `getrandom`, `halo2_proofs`, `halo2_gadgets` or `tracing`, which `tooling/verify-zcash-orchard-wasm.mjs` checks before every build of it.
+Zcash's own `orchard` and `zip32` were added for Zcash Orchard: no TypeScript library implements
+Pallas and Sinsemilla (`@noble/curves` 2.x has no Pasta curves), and Dash's Orchard fork is kept
+for Dash alone, so that Dash Community holds no Zcash code.
+
+They are built into a WebAssembly module of their own, `packages/zcash-orchard-wasm`, without
+orchard's default features, so without the proving circuit and its halo2 crates; its lock holds no
+`getrandom`, `halo2_proofs`, `halo2_gadgets` or `tracing`, which
+`tooling/verify-zcash-orchard-wasm.mjs` checks before every build of it.
 
 The fixed scanner fixture is output from the MIT-licensed official stable `dashpay/platform` v4.1.1 wallet source at commit `69b85c81af8e000e8506edaa13406d1f6274af5a`; no upstream source code is copied into the fixture. The Orchard MIT notice identifies The Electric Coin Company (2020–2025) and Zcash Open Development Lab (2026). wasm-bindgen's MIT notice identifies Alex Crichton (2014). Their upstream distributions also contain Apache-2.0 texts where dual licensed.
 
@@ -134,7 +217,12 @@ These packages are not imported by production source except esbuild/TypeScript d
 
 ## Complete locked Rust metadata closure
 
-The following is the complete Cargo metadata package set of this project's own WASM modules; the executable Deriver's crates follow in their own section below. The crates of the Dash WASM SDK's WebAssembly, built upstream, are listed in `dash-wasm-sdk-LINKED_LICENSES.txt` (above). Registry packages come from crates.io; the two non-registry git sources are pinned above. Duplicate names represent simultaneously locked major versions.
+The following is the complete Cargo metadata package set of this project's own WASM modules; the
+executable Deriver's crates follow in their own section below. The crates of the Dash WASM SDK's
+WebAssembly, built upstream, are listed in `dash-wasm-sdk-LINKED_LICENSES.txt` (above).
+
+Registry packages come from crates.io; the two non-registry git sources are pinned above. Duplicate
+names represent simultaneously locked major versions.
 
 ### MIT OR Apache-2.0 family
 
@@ -215,7 +303,9 @@ wasi 0.11.1+wasi-snapshot-preview1                           Apache-2.0 WITH LLV
 
 ### Additional Blockchain Commons WASM dependency closure
 
-The two new WASM modules add the following exact locked package/version/license entries beyond the closure listed above. Cargo archive SHA-256 values remain authoritative in their checked-in lockfiles.
+The two new WASM modules add the following exact locked package/version/license entries beyond the
+closure listed above. Cargo archive SHA-256 values remain authoritative in their checked-in
+lockfiles.
 
 ```text
 adler2 2.0.1                                     0BSD OR MIT OR Apache-2.0
@@ -347,7 +437,9 @@ zerovec-derive 0.11.7                            Unicode-3.0
 
 ### Zcash Orchard WASM dependency closure
 
-The Zcash Orchard module (`packages/zcash-orchard-wasm`) adds the following exact locked package/version/license entries beyond the closures listed above. Cargo archive SHA-256 values remain authoritative in its checked-in lockfile.
+The Zcash Orchard module (`packages/zcash-orchard-wasm`) adds the following exact locked
+package/version/license entries beyond the closures listed above. Cargo archive SHA-256 values
+remain authoritative in its checked-in lockfile.
 
 ```text
 zcash-orchard-wasm 0.2.0                         MIT
@@ -395,7 +487,8 @@ zip32 0.3.0                                      MIT OR Apache-2.0
 
 ### Executable Key Derivation Tool
 
-The executable versions of the Deriver compile exactly the crates of `apps/key-derivation/launcher/Cargo.lock`, all licensed MIT OR Apache-2.0:
+The executable versions of the Deriver compile exactly the crates of
+`apps/key-derivation/launcher/Cargo.lock`, all licensed MIT OR Apache-2.0:
 
 ```text
 block-buffer 0.12.2             cfg-if 1.0.5                  cpufeatures 0.3.2
@@ -403,15 +496,24 @@ crypto-common 0.2.2             digest 0.11.3                 hybrid-array 0.4.1
 libc 0.2.191                    sha2 0.11.3                   typenum 1.20.1
 ```
 
-Each executable also contains the Rust standard library of the pinned toolchain, licensed MIT OR Apache-2.0; its version is given under [the licence texts of the linked Rust crates](#licence-texts-of-the-linked-rust-crates) below, and its notices are released as `Rust-library-NOTICE.html`. The Linux and Windows executables are linked in `Dockerfile.launchers` with the GNU toolchains of its pinned Ubuntu snapshot (`gcc-aarch64-linux-gnu`, MinGW-w64 `gcc-mingw-w64-x86-64`), the macOS executables with Apple's toolchain on the release runner.
+Each executable also contains the Rust standard library of the pinned toolchain, licensed MIT OR
+Apache-2.0; its version is given under
+[the licence texts of the linked Rust crates](#licence-texts-of-the-linked-rust-crates) below, and
+its notices are released as `Rust-library-NOTICE.html`.
+
+The Linux and Windows executables are linked in `Dockerfile.launchers` with the GNU toolchains of
+its pinned Ubuntu snapshot (`gcc-aarch64-linux-gnu`, MinGW-w64 `gcc-mingw-w64-x86-64`), the macOS
+executables with Apple's toolchain on the release runner.
 
 ## Reproduced notices for Recovery and QR components
 
-These notices accompany the standalone binary HTML distributions. The release bundler copies this file and `ATTRIBUTION.md` beside every artifact and includes both files in `SHA256SUMS`.
+These notices accompany the standalone binary HTML distributions. The release bundler copies this
+file and `ATTRIBUTION.md` beside every artifact and includes both files in `SHA256SUMS`.
 
 ### Blockchain Commons BSD-2-Clause-Patent notice
 
-This notice applies to the bundled `sskr`, `bc-envelope`, `bc-components`, and the Blockchain Commons transitive crates listed above.
+This notice applies to the bundled `sskr`, `bc-envelope`, `bc-components`, and the Blockchain
+Commons transitive crates listed above.
 
 ```text
 Copyright © 2023 Blockchain Commons, LLC
@@ -465,7 +567,16 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ### Licence texts of the linked Rust crates
 
-MIT, the BSD licences and Blue Oak ask for their copyright and permission texts to travel with the binary. `tooling/linked-licenses.mjs` writes the licence texts of every crate that each of this project's Rust products links, read from the crates' own sources: the crates that `cargo metadata` gives for the product's targets through normal dependencies, procedural macros left out. Of a crate offered under several licences, MIT is taken where it is one of them; a crate under CC0-1.0 is only listed. Four crates were published without their licence files (`blake2b_simd`, `frost-core`, `frost-rerandomized`, and `halo2_poseidon` in its versions 0.1.0 and 0.2.1), and six in the Dash WASM SDK's WebAssembly (below); their texts are kept in `tooling/linked-license-texts/` as they are at the commit each package was published from.
+MIT, the BSD licences and Blue Oak ask for their copyright and permission texts to travel with the
+binary. `tooling/linked-licenses.mjs` writes the licence texts of every crate that each of this
+project's Rust products links, read from the crates' own sources: the crates that `cargo metadata`
+gives for the product's targets through normal dependencies, procedural macros left out.
+
+Of a crate offered under several licences, MIT is taken where it is one of them; a crate under
+CC0-1.0 is only listed. Four crates were published without their licence files (`blake2b_simd`,
+`frost-core`, `frost-rerandomized`, and `halo2_poseidon` in its versions 0.1.0 and 0.2.1), and six
+in the Dash WASM SDK's WebAssembly (below); their texts are kept in `tooling/linked-license-texts/`
+as they are at the commit each package was published from.
 
 - Gordian Envelope WebAssembly: `packages/recovery-envelope-wasm/LINKED_LICENSES.txt`, released as `recovery-envelope-wasm-LINKED_LICENSES.txt`.
 - Codex32 WebAssembly: `packages/recovery-codex32-wasm/LINKED_LICENSES.txt`, released as `recovery-codex32-wasm-LINKED_LICENSES.txt`.
@@ -474,13 +585,22 @@ MIT, the BSD licences and Blue Oak ask for their copyright and permission texts 
 - Executable Key Derivation Tool, for the crates of its five platforms: `apps/key-derivation/launcher/LINKED_LICENSES.txt`, released as `key-derivation-launcher-LINKED_LICENSES.txt`.
 - Dash WASM SDK WebAssembly, built upstream and embedded in the connected pages: `dash-wasm-sdk-LINKED_LICENSES.txt` (above), by the same rules from the crates' crates.io packages; `blake3` and `tonic-web-wasm-client` name their licence files with an underscore, `tonic-prost` 0.14.6 takes the `LICENSE` of the `tonic` package of the same commit, and `blst`, `lhash` and four `grovedb` packages take the licence files of their repositories.
 
-Each of these products, and the MnemoCode WebAssembly too, also links the Rust standard library of Rust 1.100.1. Its own notices, which the toolchain writes for binaries that link it, are kept byte for byte as `notices/rust-1.100.1-library-NOTICE.html`, released as `Rust-library-NOTICE.html`. The MHFE WebAssembly, built in its own project, links that of Rust 1.99.1, whose notices are kept as `notices/rust-1.99.1-library-NOTICE.html`, released as `Rust-1.99.1-library-NOTICE.html`, and the Dash WASM SDK's WebAssembly that of Rust 1.98.1 (above).
+Each of these products, and the MnemoCode WebAssembly too, also links the Rust standard library of
+Rust 1.100.1. Its own notices, which the toolchain writes for binaries that link it, are kept byte
+for byte as `notices/rust-1.100.1-library-NOTICE.html`, released as `Rust-library-NOTICE.html`.
+
+The MHFE WebAssembly, built in its own project, links that of Rust 1.99.1, whose notices are kept
+as `notices/rust-1.99.1-library-NOTICE.html`, released as `Rust-1.99.1-library-NOTICE.html`, and
+the Dash WASM SDK's WebAssembly that of Rust 1.98.1 (above).
 
 `pnpm check` refuses a file written from another `Cargo.lock`, or a library notice of another Rust; `pnpm check:licenses` writes every file again offline and compares it. The MHFE WebAssembly's crates are in `MHFE-THIRD_PARTY_NOTICES.md`, and MnemoCode's, the SSKR panel's among them, in `MnemoCode-THIRD_PARTY_NOTICES.md`.
 
 ### MIT notices
 
-The following Recovery and QR sources, the Zcash test vectors and wallet SDK test values that the unit tests read and the Zcash self-tests embed, and the excerpt of Blockfrost's OpenAPI document that the Cardano reader's tests read, are distributed or adapted under the MIT License. The common MIT terms below apply to every listed copyright notice:
+The following Recovery and QR sources, the Zcash test vectors and wallet SDK test values that the
+unit tests read and the Zcash self-tests embed, and the excerpt of Blockfrost's OpenAPI document
+that the Cardano reader's tests read, are distributed or adapted under the MIT License. The common
+MIT terms below apply to every listed copyright notice:
 
 ```text
 Copyright 2019 SatoshiLabs
@@ -756,19 +876,73 @@ SOFTWARE.
 
 ## Unicode data
 
-The Deriver's NFKD tables (`packages/crypto-core/src/unicode-nfkd-data.ts`), embedded in every page that derives a BIP39 seed, are generated from the Unicode Character Database 18.0.0 (`UnicodeData.txt`); the unit test reads Unicode 18.0.0's `NormalizationTest.txt`. Both files are kept, compressed, in `test/fixtures/unicode18/`. © 2026 Unicode®, Inc., distributed under the Unicode License v3: https://www.unicode.org/license.txt.
+The Deriver's NFKD tables (`packages/crypto-core/src/unicode-nfkd-data.ts`), embedded in every page
+that derives a BIP39 seed, are generated from the Unicode Character Database 18.0.0
+(`UnicodeData.txt`); the unit test reads Unicode 18.0.0's `NormalizationTest.txt`.
+
+Both files are kept, compressed, in `test/fixtures/unicode18/`. © 2026 Unicode®, Inc., distributed
+under the Unicode License v3: https://www.unicode.org/license.txt.
 
 ## Zcash test vectors
 
-The unit tests of Zcash's Sapling keys, rows and unified encodings (`packages/coin-protocols/tests/zip32-sapling.test.ts`, `zcash-shielded.test.ts`, `zcash-unified.test.ts`), and the Rust tests and the verifier of the Zcash Orchard module (`packages/zcash-orchard-wasm/rust/tests/vectors.rs`, `tooling/verify-zcash-orchard-wasm.mjs`), use the published vectors of `zcash/zcash-test-vectors` at commit `78321beacb0e0477e33cd002b56585a107c2708c`; nine of its files are kept byte for byte in `test/fixtures/zcash-test-vectors/`. The Zcash self-tests of the Key Derivation Tool include values copied from those files: the startup self-test of every build with Zcash (`packages/verification/src/derivation-self-test-zcash.ts`) and the full self-test (`apps/key-derivation/src/workers/zcash-sapling-key-self-test.ts`), so these values are part of those artifacts. Copyright (c) 2018-2021 The Electric Coin Company, under the MIT license or the Apache License 2.0; used here under the MIT license (MIT notices above).
+The unit tests of Zcash's Sapling keys, rows and unified encodings
+(`packages/coin-protocols/tests/zip32-sapling.test.ts`, `zcash-shielded.test.ts`,
+`zcash-unified.test.ts`), and the Rust tests and the verifier of the Zcash Orchard module
+(`packages/zcash-orchard-wasm/rust/tests/vectors.rs`, `tooling/verify-zcash-orchard-wasm.mjs`), use
+the published vectors of `zcash/zcash-test-vectors` at commit
+`78321beacb0e0477e33cd002b56585a107c2708c`; nine of its files are kept byte for byte in
+`test/fixtures/zcash-test-vectors/`.
 
-The Sapling unit tests and the full self-test also include values that the tests of two Zcash wallet SDKs give: the unified full viewing key and the zxviews key of the test seed of `zcash/zcash-swift-wallet-sdk` (commit `01eb750bae6b108f134a4d56d6ccfafd45bad967`), and the unified address of the test phrase of `zcash/zcash-android-wallet-sdk` (commit `1aaf2c4cca83a8a64cf3b8ccb714437e0155b4c8`). Both are MIT licensed (MIT notices above). The Zcash Orchard module's tests compare the Orchard items of the same two values, and its Rust tests also the Orchard receiver of Zingo's regtest unified address of the public "abandon" x 23 "art" phrase (`REG_O_ADDR_FROM_ABANDONART` of `zingo-testvectors` 0.0.1 on crates.io, from `zingolabs/zingolib` at commit `e80c6668df1c0d50940ff5804eceba502541a803`), MIT licensed (MIT notices above).
+The Zcash self-tests of the Key Derivation Tool include values copied from those files: the startup
+self-test of every build with Zcash (`packages/verification/src/derivation-self-test-zcash.ts`) and
+the full self-test (`apps/key-derivation/src/workers/zcash-sapling-key-self-test.ts`), so these
+values are part of those artifacts.
+
+Copyright (c) 2018-2021 The Electric Coin Company, under the MIT license or the Apache License 2.0;
+used here under the MIT license (MIT notices above).
+
+The Sapling unit tests and the full self-test also include values that the tests of two Zcash
+wallet SDKs give: the unified full viewing key and the zxviews key of the test seed of
+`zcash/zcash-swift-wallet-sdk` (commit `01eb750bae6b108f134a4d56d6ccfafd45bad967`), and the unified
+address of the test phrase of `zcash/zcash-android-wallet-sdk` (commit
+`1aaf2c4cca83a8a64cf3b8ccb714437e0155b4c8`).
+
+Both are MIT licensed (MIT notices above). The Zcash Orchard module's tests compare the Orchard
+items of the same two values, and its Rust tests also the Orchard receiver of Zingo's regtest
+unified address of the public "abandon" x 23 "art" phrase (`REG_O_ADDR_FROM_ABANDONART` of
+`zingo-testvectors` 0.0.1 on crates.io, from `zingolabs/zingolib` at commit
+`e80c6668df1c0d50940ff5804eceba502541a803`), MIT licensed (MIT notices above).
 
 ## Blockfrost OpenAPI excerpt
 
-The Cardano reader's unit tests and its live check (`apps/activity-viewer/scripts/smoke-cardano-demeter.mjs`) check the answers of Demeter's Blockfrost-compatible API against an excerpt of Blockfrost's OpenAPI document: `openapi.json` of `blockfrost/openapi` at commit `1d4d5d8bac8f0c641eea5c6f7b1f3fbbed8d1505` (version 0.1.93, SHA-256 `64e4bd641e9da8959fa36f67c18c25d9ad03c1ac7dce116b36303425f0166011`). `tooling/blockfrost-openapi-excerpt.mjs` writes the excerpt, `packages/public-data-providers/tests/fixtures/blockfrost/openapi-excerpt.json`, from that file and refuses a file of other bytes: eleven GET paths, their parameters and their answers' schemas, without the document's examples and servers. The Cardano reader (`packages/public-data-providers/src/cardano/blockfrost.ts`) reads all eleven: `/blocks/latest`, `/accounts/{stake_address}`, `/accounts/{stake_address}/addresses`, `/accounts/{stake_address}/addresses/assets`, `/accounts/{stake_address}/addresses/total`, `/accounts/{stake_address}/utxos`, `/addresses/{address}`, `/addresses/{address}/total`, and for the Activity Viewer's Cardano transaction history `/addresses/{address}/transactions`, `/txs/{hash}` and `/txs/{hash}/utxos`. The fixtures beside the excerpt hold values of the document's examples, and the transaction fixtures synthetic hashes and amounts. No page holds the excerpt or the fixtures. Copyright (c) 2021 blockfrost.io, under the MIT License (MIT notices above).
+The Cardano reader's unit tests and its live check
+(`apps/activity-viewer/scripts/smoke-cardano-demeter.mjs`) check the answers of Demeter's
+Blockfrost-compatible API against an excerpt of Blockfrost's OpenAPI document: `openapi.json` of
+`blockfrost/openapi` at commit `1d4d5d8bac8f0c641eea5c6f7b1f3fbbed8d1505` (version 0.1.93, SHA-256
+`64e4bd641e9da8959fa36f67c18c25d9ad03c1ac7dce116b36303425f0166011`).
 
-The reader reads Demeter's Cardano mainnet endpoint of the Blockfrost-compatible API (`cardano-mainnet.blockfrost-m1.dmtr.host`), which answers only requests that carry a key of a Demeter account's port; Demeter's documentation of that API is https://demeter.run/docs/blockfrost, and its free tier is described at https://demeter.run/free-tier. The use of the key is under the person's own agreement with Demeter.
+`tooling/blockfrost-openapi-excerpt.mjs` writes the excerpt,
+`packages/public-data-providers/tests/fixtures/blockfrost/openapi-excerpt.json`, from that file and
+refuses a file of other bytes: eleven GET paths, their parameters and their answers' schemas,
+without the document's examples and servers.
+
+The Cardano reader (`packages/public-data-providers/src/cardano/blockfrost.ts`) reads all eleven:
+`/blocks/latest`, `/accounts/{stake_address}`, `/accounts/{stake_address}/addresses`,
+`/accounts/{stake_address}/addresses/assets`, `/accounts/{stake_address}/addresses/total`,
+`/accounts/{stake_address}/utxos`, `/addresses/{address}`, `/addresses/{address}/total`, and for
+the Activity Viewer's Cardano transaction history `/addresses/{address}/transactions`,
+`/txs/{hash}` and `/txs/{hash}/utxos`.
+
+The fixtures beside the excerpt hold values of the document's examples, and the transaction
+fixtures synthetic hashes and amounts. No page holds the excerpt or the fixtures. Copyright (c)
+2021 blockfrost.io, under the MIT License (MIT notices above).
+
+The reader reads Demeter's Cardano mainnet endpoint of the Blockfrost-compatible API
+(`cardano-mainnet.blockfrost-m1.dmtr.host`), which answers only requests that carry a key of a
+Demeter account's port; Demeter's documentation of that API is https://demeter.run/docs/blockfrost,
+and its free tier is described at https://demeter.run/free-tier.
+
+The use of the key is under the person's own agreement with Demeter.
 
 ## MnemoCode
 

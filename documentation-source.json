@@ -1,12 +1,12 @@
 {
   "sourceRepository": "https://github.com/hobby-eng/multi-chain-wallet-tools",
-  "sourceCommit": "6cde38027c12e60ac26a6f3ebf36093798bbc0b9",
+  "sourceCommit": "6935ac11b4904f29849b0c6dd97b68f3f8862fdc",
   "sourceVersion": "0.2.0",
   "files": {
-    "README.md": "a80e9d02d3ddabdaa0fc95ebc109082b1d18b28b300f817edccac01d8b3e1ae8",
-    "SECURITY.md": "1f152355d19475855926d3207ca51df7f2562acbd4bc22afebfe9bedde6c29cf",
-    "ATTRIBUTION.md": "1fa6c611bb61cf6f13cd32ac220cc93a7ca10b8c8a9bf6c46556c1f61682d358",
-    "THIRD_PARTY_NOTICES.md": "363b559005ccd52249cd93da2648ac56db72b8299b30d7ac603a95c415d549b1",
+    "README.md": "b1bd3d68cb02a3b0a22e945d91594be2d8024951f35ce2a278f726b12506d489",
+    "SECURITY.md": "8c00a63a283f53914ab8ce90f0c887178840d5d31c669fb9319773c371f03900",
+    "ATTRIBUTION.md": "899c26f767d46b7ff44f84f0ff9a20eaf41712876022b76dd1f3cd30429b5032",
+    "THIRD_PARTY_NOTICES.md": "b2f0d0d81b5a23116067842f006fa1d1b4cae98ceea44bd06da4124f7934511e",
     "LICENSE": "caf27edda9f161c05080b929367e2b039351b717fc67657884c2e5d5e7ed6e39"
   }
 }
