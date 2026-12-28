@@ -10,37 +10,17 @@ Dash Community Edition contains four standalone HTML tools for Dash. Open downlo
 
 ## Choose a tool
 
-- **Key Derivation Tool:** generate or enter a BIP39 recovery phrase and derive Dash Core addresses, Platform payment addresses, Identity keys, multisig cosigner keys, and Orchard material. Receive and supported change/internal results are separate. BIP85 creates child wallet phrases; private results stay masked until revealed.
-- **Activity Viewer:** check public addresses, identities, and Orchard viewing data with online providers. Single and batch results can be exported as CSV, JSON, or XLSX.
+- **Key Derivation Tool:** generate or enter a BIP39 recovery phrase and derive Dash Core addresses, Platform payment addresses, Identity and Identity funding keys, DashPay addresses, masternode keys, multisig cosigner keys, and Orchard material, and sign messages with a derived key. Receive and supported change/internal results are separate. BIP85 creates child wallet phrases; private results stay masked until revealed.
+- **Activity Viewer:** check public addresses, Dash Core transactions, masternodes, identities, and Orchard viewing data with online providers. Single and batch results can be exported as CSV, JSON, or XLSX.
 - **Discovery Scanner:** find supported accounts and used addresses from recovery-phrase candidates or watch-only public keys/descriptors. Both input modes support single and batch scans. Results are grouped by recovery type and can be exported as public recovery reports.
-- **PSBT & Multisig Inspector:** inspect Dash PSBTs, scripts, and descriptors, build supported public multisig/watch-only policies, verify Dash messages, and decrypt supported BIP38 keys locally. It does not sign or broadcast transactions.
-
-## Signs on the pages
-
-The four tools use the same signs as the Multi-Chain Edition, so that each means one thing everywhere.
-
-| Sign                                         | Meaning                                                                                                                                                 |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Network: blocked** in the top bar          | The page cannot open a network connection (the Deriver and the Inspector).                                                                              |
-| **Network: public lookups** in the top bar   | The page sends public lookups, never a key or phrase, to the providers named in its help (the Viewer).                                                  |
-| **Network: isolated worker** in the top bar  | Network requests leave only from a separate worker; the phrase stays in the Secret Vault, which has no network (the Scanner).                           |
-| A chip with a dot beside a heading           | Where that section's input is processed: **Local only** on this page, **Local secret operation** for a secret, or a public lookup that leaves the page. |
-| A chip without a dot                         | A plain fact about the section, such as the order of a ledger.                                                                                          |
-| **What is this?** beside a heading           | What the tab or step is for, with a link to its section of the help.                                                                                    |
-| **?** beside a field                         | What the field takes and what it changes, with a link to the help.                                                                                      |
-| **Show** and **Hide**                        | Reveal or conceal a secret field or a secret result; a secret is concealed until you press Show.                                                        |
-| **Clear tab** at the right of a heading      | Empties that tab alone and stops its work.                                                                                                              |
-| **Clear all** in the top bar                 | Empties the whole page. The Deriver, the Inspector and the Viewer also stop the work that runs; in the Scanner, stop a scan with Cancel first.          |
-| A magnifier on a button                      | The button sends network requests; it turns into a spinner while they run. Buttons that work locally have no icon.                                      |
-| **01**, **02**, **03** before headings       | The steps of a page, in order; a page with one step has no number. **BUILD** marks the release passport and **SIGN** the Deriver's message signing.     |
-| **Self-test passed** in the release passport | The startup checks with public test vectors passed; the actions of the tool open only then.                                                             |
-| The amber box at the top                     | The page's safety notice. Warnings inside a form are framed bands under the field they concern.                                                         |
+- **PSBT & Multisig Inspector:** inspect Dash PSBTs, scripts, and descriptors, build supported public multisig/watch-only policies, verify Dash messages, and encrypt and decrypt private keys with BIP38 locally. It does not sign or broadcast transactions.
 
 ## Protect and restore a backup
 
 The Deriver's **Recover & Back Up** tab lets you prepare backups offline:
 
 - **Wallet Matcher** checks the phrase/passphrase candidates you provide against known addresses and selected search ranges.
+- **Multisig wallet** builds the addresses, script and watch-only descriptor of a shared m-of-n wallet from 2 to 15 cosigners' recovery phrases or account xpubs, with the Dash Core `7…` address and the Platform `dash1s…` address of each script.
 - **SLIP-39** creates word cards so, for example, any two of three cards can restore the original BIP39 phrase in this tool. Importing those cards directly into a native SLIP-39 wallet may derive a different wallet.
 - **SSKR** uses Blockchain Commons' standard secret-sharing format, including groups with separate card thresholds. Choose compact UR text for QR transfer or full Bytewords for transcription.
 - **Gordian Seed Envelope** puts the phrase into a backup container and encrypts it once you add a way to open it: a password, a recipient's private key, or enough SSKR cards. Any one of them opens it. With none of them the record is plain, and anyone who has it can read the phrase. You can also include the BIP39 passphrase, placing both wallet secrets in one backup. A key derived from the same phrase cannot recover the backup if that phrase is lost.
@@ -55,7 +35,7 @@ The original phrase or a BIP85 child phrase can be used directly in the backup t
 
 ## Modular builds
 
-Version 0.2.0 introduces a major modular refactoring. Build from the canonical source with `--profile dash-community`; use `--features` and `--exclude` to select optional modules. The Dash edition contains only Dash support. See [build choices and commands](https://github.com/hobby-eng/multi-chain-wallet-tools/blob/2f3b6c6cc7f6f475203659f79bdd05c2abadac18/docs/BUILD_MODULES.md).
+Version 0.2.0 introduces a major modular refactoring. Build from the canonical source with `--profile dash-community`; use `--features` and `--exclude` to select optional modules. The Dash edition contains only Dash support. See [build choices and commands](https://github.com/hobby-eng/multi-chain-wallet-tools/blob/e3349270dbf67b8cd287bf4008344e8ddf8792d3/docs/BUILD_MODULES.md).
 
 The available modules below are generated from the actual build configuration:
 
@@ -99,4 +79,4 @@ After a stable release is published in the canonical repository, **Build and pub
 
 **Sync canonical documentation** automatically refreshes these documents every hour from canonical `main`; it can also be run manually. It updates documentation only and does not publish HTML or change existing releases. Edit the templates and notices in the canonical repository, rather than editing generated copies here.
 
-Documentation source: [2f3b6c6cc7f6f475203659f79bdd05c2abadac18](https://github.com/hobby-eng/multi-chain-wallet-tools/blob/2f3b6c6cc7f6f475203659f79bdd05c2abadac18). The machine-readable origin and file hashes are recorded in [documentation-source.json](https://github.com/hobby-eng/dash-wallet-tools/blob/main/documentation-source.json).
+Documentation source: [e3349270dbf67b8cd287bf4008344e8ddf8792d3](https://github.com/hobby-eng/multi-chain-wallet-tools/blob/e3349270dbf67b8cd287bf4008344e8ddf8792d3). The machine-readable origin and file hashes are recorded in [documentation-source.json](https://github.com/hobby-eng/dash-wallet-tools/blob/main/documentation-source.json).
